@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>月光与守护星 · 送给宝的 2026 平安夜 🌙⭐️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-top: #090c22;
+      --bg-mid: #131c44;
+      --bg-bottom: #1d3366;
+      --card-bg: rgba(24, 35, 70, 0.56);
+      --card-border: rgba(255, 255, 255, 0.19);
+      --inner-bg: rgba(12, 19, 44, 0.58);
+      --inner-border: rgba(255, 236, 179, 0.14);
+      --text-main: #f9fbff;
+      --text-sub: rgba(226, 234, 255, 0.86);
+      --text-body: rgba(244, 247, 255, 0.94);
+      --btn-from: #e94a4f;
+      --btn-to: #c82d3b;
+      --btn-glow: rgba(233, 74, 79, 0.46);
+      --heart-red: #ff2e55;
+      --gold-soft: #fff2be;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 46px 20px 88px;
+      user-select: none;
+    }
+
+    /* Dreamy northern lights aurora veil */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora {
+      position: absolute;
+      top: -16%;
+      left: -22%;
+      width: 144%;
+      height: 54%;
+      background:
+        radial-gradient(ellipse 52% 45% at 28% 35%, rgba(88, 152, 255, 0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 48% 42% at 74% 30%, rgba(176, 114, 255, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 50% 45%, rgba(92, 214, 224, 0.11) 0%, transparent 72%);
+      filter: blur(28px);
+      animation: auroraDrift 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translateX(-3%) translateY(0) scale(1); opacity: 0.78; }
+      50% { transform: translateX(3.5%) translateY(10px) scale(1.06); opacity: 1; }
+      100% { transform: translateX(-2%) translateY(-6px) scale(1.02); opacity: 0.85; }
+    }
+
+    /* Soft ambient bokeh orbs */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215, 230, 255, 0.15) 0%, rgba(215, 230, 255, 0) 70%);
+      filter: blur(5px);
+      animation: floatBokeh 14s ease-in-out infinite alternate;
+    }
+
+    .bokeh.b1 { width: 150px; height: 150px; top: 10%; left: 4%; animation-duration: 13s; }
+    .bokeh.b2 { width: 190px; height: 190px; top: 36%; right: -6%; animation-duration: 16s; animation-delay: -3s; }
+    .bokeh.b3 { width: 130px; height: 130px; bottom: 16%; left: 10%; animation-duration: 12s; animation-delay: -5s; }
+    .bokeh.b4 { width: 110px; height: 110px; top: 64%; right: 14%; animation-duration: 15s; animation-delay: -2s; }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+      100% { transform: translate(14px, -18px) scale(1.1); opacity: 0.95; }
+    }
+
+    /* Snowy pine winter silhouette at the bottom edge */
+    .winter-horizon {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 112px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .winter-horizon svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Fullscreen animated night sky canvas (stars, snow, lanterns, fireworks, finger stardust) */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Main glassmorphism card */
+    .card-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 360px;
+      margin: auto;
+    }
+
+    .blessing-card {
+      position: relative;
+      width: 100%;
+      padding: 26px 18px 24px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 26px 64px rgba(4, 7, 22, 0.62),
+        0 0 42px rgba(105, 145, 255, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      text-align: center;
+      transition: box-shadow 0.5s ease;
+      overflow: hidden;
+    }
+
+    .blessing-card.opened {
+      box-shadow:
+        0 28px 70px rgba(4, 7, 22, 0.66),
+        0 0 50px rgba(255, 220, 130, 0.12),
+        inset 0 1px 0 rgba(255, 244, 210, 0.25);
+    }
+
+    .blessing-card::before {
+      content: "";
+      position: absolute;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255, 236, 166, 0.18) 0%, rgba(255, 236, 166, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Top bar tags inside card */
+    .date-tag {
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      color: rgba(255, 240, 195, 0.76);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 22, 48, 0.45);
+      border: 1px solid rgba(255, 236, 179, 0.15);
+    }
+
+    .sound-toggle {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(14, 22, 48, 0.5);
+      color: rgba(240, 245, 255, 0.92);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(38, 52, 98, 0.72);
+      border-color: rgba(255, 232, 160, 0.48);
+    }
+
+    .sound-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .sound-toggle.active {
+      border-color: rgba(255, 217, 102, 0.68);
+      box-shadow: 0 0 14px rgba(255, 217, 102, 0.3);
+    }
+
+    .sound-toggle.active .sound-icon {
+      display: inline-block;
+      animation: pulseNote 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseNote {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(8deg); }
+    }
+
+    /* Living Crescent Moon 🌙 + True 3D-Orbiting Guardian Star ⭐️ */
+    .celestial-emblem {
+      position: relative;
+      width: 112px;
+      height: 92px;
+      margin: 12px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celestial-emblem:hover {
+      transform: scale(1.06);
+    }
+
+    .celestial-emblem:active {
+      transform: scale(0.94);
+    }
+
+    .moon-halo {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 236, 168, 0.35) 0%, rgba(255, 220, 120, 0.1) 52%, transparent 74%);
+      animation: haloBreath 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 102px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 234, 165, 0.28);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .moon-svg {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 0 18px rgba(255, 228, 132, 0.56));
+      animation: moonFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    /* Orbiting guardian star positioned smoothly by JS along 3D ellipse */
+    .orbiting-star {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 50%;
+      top: 50%;
+      margin-left: -12px;
+      margin-top: -12px;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px rgba(255, 224, 102, 0.9));
+      will-change: transform, opacity;
+    }
+
+    /* Typography */
+    .main-title {
+      font-size: 21.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      line-height: 1.35;
+      color: var(--text-main);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      font-size: 13.8px;
+      font-weight: 400;
+      color: var(--text-sub);
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .red-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -2px;
+      filter: drop-shadow(0 0 7px rgba(255, 46, 85, 0.6));
+    }
+
+    .subtitle-heart {
+      animation: heartBeat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.24); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+
+    /* Expandable content shell */
+    .content-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition:
+        grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        margin-bottom 0.5s ease;
+    }
+
+    .blessing-card.opened .content-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+
+    .content-inner-wrap {
+      overflow: hidden;
+    }
+
+    /* 3-tab romantic capsule switcher */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      background: rgba(11, 18, 42, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-btn {
+      padding: 7px 6px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(215, 226, 255, 0.72);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(233, 74, 79, 0.9), rgba(200, 45, 59, 0.9));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(233, 74, 79, 0.34);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.38s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Heartfelt Letter Box */
+    .letter-box {
+      background: var(--inner-bg);
+      border: 1px solid var(--inner-border);
+      border-radius: 18px;
+      padding: 16px 12px 15px;
+      text-align: center;
+      box-shadow: inset 0 1px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .letter-line {
+      font-size: 14px;
+      line-height: 1.84;
+      color: var(--text-body);
+      letter-spacing: 0.25px;
+      text-wrap: balance;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-line + .letter-line {
+      margin-top: 8px;
+    }
+
+    .letter-line.highlight {
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+    .blessing-card.opened .letter-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .blessing-card.opened .letter-line:nth-child(1) { transition-delay: 0.08s; }
+    .blessing-card.opened .letter-line:nth-child(2) { transition-delay: 0.22s; }
+    .blessing-card.opened .letter-line:nth-child(3) { transition-delay: 0.36s; }
+    .blessing-card.opened .letter-line:nth-child(4) { transition-delay: 0.50s; }
+
+    .whisper-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(255, 232, 163, 0.09);
+      border: 1px solid rgba(255, 232, 163, 0.22);
+    }
+
+    .whisper-box.visible {
+      display: block;
+      animation: panelFade 0.35s ease;
+    }
+
+    .whisper-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #ffedb3;
+    }
+
+    .star-counter {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: rgba(220, 232, 255, 0.68);
+    }
+
+    /* Tab 2: Guardian Star Vow Certificate (守护契约) */
+    .vow-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(20, 29, 64, 0.72), rgba(14, 21, 48, 0.8));
+      border: 1px solid rgba(255, 224, 140, 0.26);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .vow-header {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .vow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+    }
+
+    .vow-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .vow-label {
+      color: rgba(210, 222, 255, 0.68);
+      flex-shrink: 0;
+    }
+
+    .vow-value {
+      color: var(--text-main);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .seal-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seal-status {
+      font-size: 12px;
+      color: rgba(255, 232, 175, 0.85);
+    }
+
+    .seal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 75, 105, 0.55);
+      background: rgba(255, 46, 85, 0.18);
+      color: #ffdbe2;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .seal-btn:hover {
+      background: rgba(255, 46, 85, 0.32);
+    }
+
+    .seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .seal-btn.stamped {
+      background: linear-gradient(135deg, #ff3355, #d41c40);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(255, 46, 85, 0.45);
+    }
+
+    .wax-stamp {
+      position: absolute;
+      right: 14px;
+      top: 40px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 62, 96, 0.85);
+      background: radial-gradient(circle, rgba(255, 46, 85, 0.34), rgba(200, 24, 58, 0.2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffccd6;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transform: rotate(-16deg) scale(1.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .wax-stamp.show {
+      transform: rotate(-14deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Tab 3: Sky Lantern Wish Launcher (放飞星愿) */
+    .lantern-panel {
+      background: var(--inner-bg);
+      border: 1px solid var(--inner-border);
+      border-radius: 18px;
+      padding: 15px 13px;
+      text-align: center;
+    }
+
+    .lantern-title {
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .wish-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 163, 0.25);
+      background: rgba(255, 232, 163, 0.08);
+      color: rgba(255, 244, 210, 0.92);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .wish-chip:hover {
+      background: rgba(255, 232, 163, 0.18);
+      border-color: rgba(255, 232, 163, 0.55);
+    }
+
+    .wish-chip:active {
+      transform: scale(0.94);
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 14, 34, 0.65);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(200, 214, 248, 0.48);
+    }
+
+    .wish-input:focus {
+      border-color: rgba(255, 217, 102, 0.65);
+    }
+
+    .launch-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f5b942, #e3862f);
+      color: #1c1205;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .launch-btn:active {
+      transform: scale(0.94);
+    }
+
+    .lantern-status {
+      margin-top: 9px;
+      font-size: 11.8px;
+      color: rgba(255, 234, 178, 0.78);
+      min-height: 17px;
+    }
+
+    /* Primary warm coral-red pill button */
+    .action-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 180px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--btn-from) 0%, var(--btn-to) 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow:
+        0 8px 24px var(--btn-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+      overflow: hidden;
+    }
+
+    .action-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 3.6s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 28px rgba(233, 74, 79, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      filter: brightness(1.04);
+    }
+
+    .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Floating starlight wish toast */
+    .floating-wish {
+      position: fixed;
+      z-index: 30;
+      pointer-events: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #fff4cc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.58);
+      white-space: nowrap;
+      animation: riseFade 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes riseFade {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
+      18% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+      80% { opacity: 0.95; transform: translate(-50%, -44px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -64px) scale(0.96); }
+    }
+
+    @media (max-width: 375px) {
+      body {
+        padding: 38px 16px 82px;
+      }
+      .blessing-card {
+        padding: 24px 15px 22px;
+        border-radius: 24px;
+      }
+      .main-title {
+        font-size: 20px;
+      }
+      .letter-line {
+        font-size: 13.4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora"></div>
+  </div>
+  <div class="bokeh-layer" aria-hidden="true">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+  </div>
+
+  <!-- Distant snowy pine trees & warm winter horizon -->
+  <div class="winter-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#192c5c" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#0b132b" stop-opacity="0.88" />
+        </linearGradient>
+      </defs>
+      <path d="M0 95 Q180 55 380 86 T820 78 T1200 90 L1200 120 L0 120 Z" fill="url(#hillGrad)" />
+      <!-- Subtle pine tree silhouettes -->
+      <g fill="#0c1530" opacity="0.72">
+        <polygon points="70,104 82,66 94,104" />
+        <polygon points="95,108 105,76 115,108" />
+        <polygon points="180,98 194,54 208,98" />
+        <polygon points="1010,102 1024,58 1038,102" />
+        <polygon points="1048,106 1059,72 1070,106" />
+        <polygon points="1115,100 1128,62 1141,100" />
+      </g>
+      <!-- Tiny cozy golden cabin window lights -->
+      <rect x="235" y="88" width="5" height="5" rx="1" fill="#FFE082" opacity="0.8" />
+      <rect x="243" y="88" width="5" height="5" rx="1" fill="#FFE082" opacity="0.65" />
+    </svg>
+  </div>
+
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="card-wrapper">
+    <section class="blessing-card" id="blessingCard" aria-live="polite">
+      <span class="date-tag">2026 · 平安夜</span>
+
+      <button type="button" class="sound-toggle" id="soundToggle" title="开启或关闭星光音乐" aria-label="切换星光音乐盒音效">
+        <span class="sound-icon" id="soundIcon">🔇</span>
+      </button>
+
+      <button type="button" class="celestial-emblem" id="celestialBtn" title="点一点弯月和守护星">
+        <span class="moon-halo" aria-hidden="true"></span>
+        <span class="orbit-ring" aria-hidden="true"></span>
+        <svg class="moon-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="弯弯的月亮">
+          <defs>
+            <linearGradient id="moonGrad" x1="20" y1="16" x2="82" y2="94" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFDF0" />
+              <stop offset="45%" stop-color="#FFEBA0" />
+              <stop offset="100%" stop-color="#F5C35E" />
+            </linearGradient>
+            <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path
+            d="M58.5 16.5C36.8 18.2 20 36.4 20 58.5C20 81.7 38.8 100.5 62 100.5C75.7 100.5 87.8 93.9 95.5 83.7C89.5 85.8 83 86.7 76.2 86C54.6 83.7 38.9 64.4 41.2 42.8C42.3 32.1 48.7 22.8 58.5 16.5Z"
+            fill="url(#moonGrad)"
+            filter="url(#softGlow)"
+          />
+        </svg>
+        <!-- True orbiting guardian star ⭐️ -->
+        <svg class="orbiting-star" id="orbitingStar" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbitStarGrad" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#FFE37D" />
+              <stop offset="100%" stop-color="#F5B442" />
+            </linearGradient>
+          </defs>
+          <path d="M16 2L19.6 11.2L29.5 12L21.9 18.4L24.3 28L16 22.8L7.7 28L10.1 18.4L2.5 12L12.4 11.2L16 2Z" fill="url(#orbitStarGrad)" />
+        </svg>
+      </button>
+
+      <h1 class="main-title">平安夜快乐，新年快乐</h1>
+      <p class="subtitle">
+        <span>送给宝的一份温柔</span>
+        <span class="red-heart subtitle-heart" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF2E55" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+      </p>
+
+      <div class="content-collapse" id="contentCollapse">
+        <div class="content-inner-wrap">
+          <div class="tab-bar" role="tablist" aria-label="给宝的专属心意">
+            <button type="button" class="tab-btn active" data-tab="letter" role="tab" aria-selected="true">💌 星光信</button>
+            <button type="button" class="tab-btn" data-tab="vow" role="tab" aria-selected="false">⭐️ 守护契约</button>
+            <button type="button" class="tab-btn" data-tab="lantern" role="tab" aria-selected="false">🏮 放飞星愿</button>
+          </div>
+
+          <!-- Panel 1: Heartfelt Blessing Letter -->
+          <div class="tab-panel active" id="panel-letter" role="tabpanel">
+            <div class="letter-box">
+              <p class="letter-line">
+                平安夜快乐，新年快乐，每天快乐。
+              </p>
+              <p class="letter-line highlight">
+                愿宝永远健康、平安、喜乐，<br />
+                2027 年及往后的每一天，<br />
+                都被温柔与爱意紧紧包围。
+              </p>
+              <p class="letter-line">
+                宝是夜空里最温柔的弯月 🌙<br />
+                我愿永远做宝的守护星 ⭐️
+              </p>
+              <p class="letter-line">
+                无论春夏秋冬、晴天雨天，<br />
+                只要宝一抬头，我都在身边，<br />
+                满眼是宝，永远爱宝
+                <span class="red-heart" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF2E55" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+              </p>
+            </div>
+            <div class="whisper-box" id="whisperBox" aria-live="polite">
+              <p class="whisper-text" id="whisperText"></p>
+              <p class="star-counter" id="starCounter"></p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Guardian Star Vow Certificate -->
+          <div class="tab-panel" id="panel-vow" role="tabpanel">
+            <div class="vow-card">
+              <div class="vow-header">⭐️ 守护星专属契约 ⭐️</div>
+              <div class="vow-row">
+                <span class="vow-label">被守护的月光</span>
+                <span class="vow-value">最爱的宝 🌙</span>
+              </div>
+              <div class="vow-row">
+                <span class="vow-label">专属守护星</span>
+                <span class="vow-value">永远陪着宝的我 ⭐️</span>
+              </div>
+              <div class="vow-row">
+                <span class="vow-label">守护有效期</span>
+                <span class="vow-value">2026 平安夜 — 永远</span>
+              </div>
+              <div class="vow-row">
+                <span class="vow-label">守护职责</span>
+                <span class="vow-value">护宝健康平安喜乐、满眼偏爱</span>
+              </div>
+              <div class="wax-stamp" id="waxStamp" aria-hidden="true">
+                <span>❤️</span>
+                <span>永久生效</span>
+              </div>
+              <div class="seal-row">
+                <span class="seal-status" id="sealStatus">等待宝按下红心印章</span>
+                <button type="button" class="seal-btn" id="sealBtn">按下红心盖章 ❤️</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Sky Lantern Wish Launcher -->
+          <div class="tab-panel" id="panel-lantern" role="tabpanel">
+            <div class="lantern-panel">
+              <p class="lantern-title">写下宝的 2027 心愿，放飞一盏星愿天灯 🏮</p>
+              <div class="wish-chips" id="wishChips">
+                <button type="button" class="wish-chip" data-wish="健康平安喜乐">健康平安喜乐</button>
+                <button type="button" class="wish-chip" data-wish="天天开心无忧">天天开心无忧</button>
+                <button type="button" class="wish-chip" data-wish="一直甜甜蜜蜜">一直甜甜蜜蜜</button>
+                <button type="button" class="wish-chip" data-wish="一起去看世界">一起去看世界</button>
+              </div>
+              <div class="wish-input-row">
+                <input type="text" class="wish-input" id="wishInput" maxlength="16" placeholder="或输入宝的心愿…" aria-label="输入新年心愿" />
+                <button type="button" class="launch-btn" id="launchLanternBtn">放飞 ✨</button>
+              </div>
+              <p class="lantern-status" id="lanternStatus">每一盏天灯，守护星都会替宝记住 ⭐️</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="action-btn" id="mainActionBtn">
+        <span id="btnText">点开祝福 ✨</span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+      const card = document.getElementById('blessingCard');
+      const mainBtn = document.getElementById('mainActionBtn');
+      const btnText = document.getElementById('btnText');
+      const celestialBtn = document.getElementById('celestialBtn');
+      const orbitingStar = document.getElementById('orbitingStar');
+      const whisperBox = document.getElementById('whisperBox');
+      const whisperText = document.getElementById('whisperText');
+      const starCounter = document.getElementById('starCounter');
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIcon = document.getElementById('soundIcon');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const sealBtn = document.getElementById('sealBtn');
+      const waxStamp = document.getElementById('waxStamp');
+      const sealStatus = document.getElementById('sealStatus');
+      const wishChips = document.querySelectorAll('.wish-chip');
+      const wishInput = document.getElementById('wishInput');
+      const launchLanternBtn = document.getElementById('launchLanternBtn');
+      const lanternStatus = document.getElementById('lanternStatus');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let isOpened = false;
+      let isStamped = false;
+      let starCount = 0;
+      let lanternCount = 0;
+      let orbitAngle = -0.6;
+
+      const sweetWhispers = [
+        '愿宝永远健康平安喜乐，岁岁常欢愉 ❤️',
+        '不管走多远，我的守护星永远围着宝转 ⭐️',
+        '宝，今晚的月光和星光，都在替我说爱你 🌙',
+        '2027 年，想和宝一起看更多风景 ✨',
+        '满天星河献给宝，你是我最坚定的偏爱 ❤️',
+        '累了就靠在我肩上，我永远做宝的避风港 ⭐️',
+        '愿宝三餐四季平安顺遂，开心常在 ❤️',
+        '只要宝回头，我永远都在你身后 🌙⭐️'
+      ];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Background twinkling stars
+      const bgStars = Array.from({ length: 72 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.7 + 0.45,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.022 + 0.008,
+        tint: Math.random() < 0.28 ? '255, 226, 155' : '255, 248, 232'
+      }));
+
+      // Snowflakes (layered depth)
+      const snowflakes = Array.from({ length: 38 }, () => createSnowflake(true));
+
+      function createSnowflake(randomY) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -20,
+          size: Math.random() * 8.5 + 4,
+          speedY: Math.random() * 0.72 + 0.28,
+          drift: Math.random() * 0.48 - 0.24,
+          swingPhase: Math.random() * Math.PI * 2,
+          swingSpeed: Math.random() * 0.015 + 0.006,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.012,
+          alpha: Math.random() * 0.46 + 0.25
+        };
+      }
+
+      // Shooting stars
+      const shootingStars = [];
+      function spawnShootingStar(fromX, fromY) {
+        shootingStars.push({
+          x: typeof fromX === 'number' ? fromX : Math.random() * width * 0.8 + width * 0.15,
+          y: typeof fromY === 'number' ? fromY : Math.random() * height * 0.3,
+          vx: -(Math.random() * 4.2 + 4.8),
+          vy: Math.random() * 2.1 + 1.8,
+          life: 1
+        });
+      }
+
+      function spawnMeteorShower() {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            spawnShootingStar(
+              Math.random() * width * 0.85 + width * 0.12,
+              Math.random() * height * 0.26 + 10
+            );
+          }, i * 150);
+        }
+      }
+
+      // Sky lanterns floating upward into the night sky
+      const lanterns = [];
+      function spawnLantern(text) {
+        const laneX = Math.random() < 0.5
+          ? Math.random() * (width * 0.26) + 28
+          : width - (Math.random() * (width * 0.26) + 28);
+        lanterns.push({
+          x: width < 480 ? Math.random() * (width - 80) + 40 : laneX,
+          y: height + 36,
+          vy: -(Math.random() * 0.45 + 0.68),
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.02 + 0.012,
+          scale: Math.random() * 0.22 + 0.88,
+          label: text,
+          alpha: 0.96
+        });
+      }
+
+      // Burst particles (golden stars, red hearts, finger trails)
+      const bursts = [];
+
+      function spawnStarBurst(x, y, count) {
+        const starColors = ['#FFF6C4', '#FFD966', '#FFFFFF', '#FFE89E'];
+        const heartColors = ['#FF2E55', '#FF1A47', '#FF5270'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = Math.random() * 4.1 + 1.4;
+          const isHeart = Math.random() < 0.48;
+          bursts.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.9,
+            size: Math.random() * 5.2 + 3.4,
+            color: isHeart
+              ? heartColors[Math.floor(Math.random() * heartColors.length)]
+              : starColors[Math.floor(Math.random() * starColors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.011,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.12,
+            kind: isHeart ? 'heart' : 'star'
+          });
+        }
+      }
+
+      // Heart-shaped firework burst in the night sky
+      function spawnHeartFirework(cx, cy) {
+        const points = 28;
+        for (let i = 0; i < points; i++) {
+          const t = (Math.PI * 2 * i) / points;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: hx * 0.21,
+            vy: hy * 0.21,
+            size: i % 3 === 0 ? 5.6 : 4.2,
+            color: i % 3 === 0 ? '#FFD966' : '#FF2E55',
+            alpha: 1,
+            decay: 0.012,
+            rot: 0,
+            rotSpeed: 0.06,
+            kind: i % 3 === 0 ? 'star' : 'heart'
+          });
+        }
+      }
+
+      // Fingertip / pointer stardust trail
+      let lastTrailTime = 0;
+      function handlePointerMove(e) {
+        const now = performance.now();
+        if (now - lastTrailTime < 42) return;
+        lastTrailTime = now;
+        const pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        bursts.push({
+          x: pt.clientX,
+          y: pt.clientY,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: -(Math.random() * 0.8 + 0.2),
+          size: Math.random() * 3.4 + 2.4,
+          color: Math.random() < 0.35 ? '#FF3355' : '#FFE89E',
+          alpha: 0.9,
+          decay: 0.025,
+          rot: Math.random() * Math.PI,
+          rotSpeed: 0.08,
+          kind: Math.random() < 0.35 ? 'heart' : 'star'
+        });
+      }
+
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      window.addEventListener('touchmove', handlePointerMove, { passive: true });
+
+      function drawSnowflakeCrystal(x, y, size, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(186, 218, 255, ${alpha})`;
+        ctx.lineWidth = Math.max(0.85, size * 0.11);
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -size);
+          const b1 = -size * 0.55;
+          const bLen = size * 0.3;
+          ctx.moveTo(0, b1);
+          ctx.lineTo(-bLen * 0.7, b1 - bLen * 0.6);
+          ctx.moveTo(0, b1);
+          ctx.lineTo(bLen * 0.7, b1 - bLen * 0.6);
+          ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      }
+
+      function drawMiniStar(x, y, outerR, rot, color, alpha) {
+        const innerR = outerR * 0.44;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (Math.PI * i) / 5 - Math.PI / 2;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMiniHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.62;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.4, s * 0.7, 0, s * 1.45);
+        ctx.bezierCurveTo(s * 1.4, s * 0.7, s, -s * 0.5, 0, s * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLantern(l) {
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.scale(l.scale, l.scale);
+        ctx.globalAlpha = Math.max(0, l.alpha);
+
+        // Warm ambient lantern aura
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 34);
+        glow.addColorStop(0, 'rgba(255, 206, 102, 0.58)');
+        glow.addColorStop(0.55, 'rgba(255, 132, 68, 0.2)');
+        glow.addColorStop(1, 'rgba(255, 120, 60, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lantern paper body
+        const bodyGrad = ctx.createLinearGradient(0, -18, 0, 14);
+        bodyGrad.addColorStop(0, '#FF9E4F');
+        bodyGrad.addColorStop(0.65, '#FFD374');
+        bodyGrad.addColorStop(1, '#FFF6CC');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(-11, -15);
+        ctx.quadraticCurveTo(0, -21, 11, -15);
+        ctx.lineTo(8, 12);
+        ctx.quadraticCurveTo(0, 15, -8, 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner flame core
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 8, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wish text tag underneath
+        if (l.label) {
+          ctx.font = '500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(255, 244, 208, 0.94)';
+          ctx.fillText(l.label, 0, 29);
+        }
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 3D elliptical orbit for Guardian Star ⭐️ around Crescent Moon 🌙
+        orbitAngle += 0.018;
+        const rx = 46;
+        const ry = 17;
+        const tilt = -0.31; // -18deg
+        const ox = Math.cos(orbitAngle) * rx;
+        const oy = Math.sin(orbitAngle) * ry;
+        const rxTilt = ox * Math.cos(tilt) - oy * Math.sin(tilt);
+        const ryTilt = ox * Math.sin(tilt) + oy * Math.cos(tilt);
+        const depth = (Math.sin(orbitAngle) + 1) / 2; // 0 = back, 1 = front
+        const scale = 0.72 + depth * 0.44;
+        orbitingStar.style.transform = `translate(${rxTilt.toFixed(1)}px, ${ryTilt.toFixed(1)}px) scale(${scale.toFixed(2)}) rotate(${(orbitAngle * 25).toFixed(0)}deg)`;
+        orbitingStar.style.zIndex = depth > 0.45 ? '4' : '1';
+        orbitingStar.style.opacity = (0.55 + depth * 0.45).toFixed(2);
+
+        // Background stars
+        for (const s of bgStars) {
+          s.phase += s.speed;
+          const a = 0.22 + 0.62 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.fillStyle = `rgba(${s.tint}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Occasional ambient shooting stars
+        if (shootingStars.length < 2 && Math.random() < 0.007) {
+          spawnShootingStar();
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.02;
+          if (st.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 9, st.y - st.vy * 9);
+          grad.addColorStop(0, `rgba(255, 248, 210, ${st.life})`);
+          grad.addColorStop(1, 'rgba(255, 248, 210, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 9, st.y - st.vy * 9);
+          ctx.stroke();
+        }
+
+        // Rising wish sky lanterns
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.swayPhase += l.swaySpeed;
+          l.y += l.vy;
+          l.x += Math.sin(l.swayPhase) * 0.45;
+          if (l.y < 80) l.alpha -= 0.008;
+          if (l.y < -60 || l.alpha <= 0) {
+            lanterns.splice(i, 1);
+            continue;
+          }
+          drawLantern(l);
+        }
+
+        // Snowflakes
+        for (const f of snowflakes) {
+          f.swingPhase += f.swingSpeed;
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.swingPhase) * 0.4;
+          f.angle += f.spin;
+          if (f.y > height + 24) Object.assign(f, createSnowflake(false));
+          if (f.x < -24) f.x = width + 20;
+          if (f.x > width + 24) f.x = -20;
+          drawSnowflakeCrystal(f.x, f.y, f.size, f.angle, f.alpha);
+        }
+
+        // Bursts & stardust trails
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.vx *= 0.985;
+          p.rot += p.rotSpeed;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          if (p.kind === 'star') {
+            drawMiniStar(p.x, p.y, p.size, p.rot, p.color, p.alpha);
+          } else {
+            drawMiniHeart(p.x, p.y, p.size, p.color, p.alpha);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      // Gentle Web Audio API Music Box with warm harmony
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      let noteStep = 0;
+
+      const melody = [
+        { f: 392.00, b: 196.00 }, { f: 440.00, b: null }, { f: 392.00, b: null }, { f: 329.63, b: 130.81 },
+        { f: 392.00, b: 196.00 }, { f: 440.00, b: null }, { f: 392.00, b: null }, { f: 329.63, b: 130.81 },
+        { f: 587.33, b: 146.83 }, { f: 587.33, b: null }, { f: 493.88, b: 196.00 }, { f: 523.25, b: 130.81 },
+        { f: 523.25, b: null },   { f: 392.00, b: 196.00 }, { f: 440.00, b: 174.61 }, { f: 440.00, b: null },
+        { f: 523.25, b: 174.61 }, { f: 493.88, b: null }, { f: 440.00, b: null }, { f: 392.00, b: 130.81 }
+      ];
+
+      function playChime(freq, volume = 0.055, duration = 1.5) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overtoneGain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          overtoneGain.gain.setValueAtTime(0.16, now);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration + 0.05);
+          overtone.stop(now + duration + 0.05);
+        } catch (err) {
+          // Ignore audio restrictions silently
+        }
+      }
+
+      function playMelodyStep() {
+        const item = melody[noteStep % melody.length];
+        playChime(item.f, 0.048, 1.55);
+        if (item.b) playChime(item.b, 0.022, 2.0);
+        noteStep++;
+      }
+
+      function startMusicBox() {
+        if (musicPlaying) return;
+        musicPlaying = true;
+        soundToggle.classList.add('active');
+        soundIcon.textContent = '🎵';
+        playMelodyStep();
+        musicTimer = setInterval(playMelodyStep, 760);
+      }
+
+      function stopMusicBox() {
+        musicPlaying = false;
+        soundToggle.classList.remove('active');
+        soundIcon.textContent = '🔇';
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (musicPlaying) stopMusicBox();
+        else startMusicBox();
+      });
+
+      function showFloatingWish(x, y, text) {
+        const el = document.createElement('div');
+        el.className = 'floating-wish';
+        el.textContent = text;
+        el.style.left = `${Math.min(Math.max(x, 110), width - 110)}px`;
+        el.style.top = `${Math.max(y - 16, 48)}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2150);
+      }
+
+      function getElementCenter(el) {
+        const rect = el.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      }
+
+      // Tabs switcher
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          tabPanels.forEach((p) => {
+            p.classList.toggle('active', p.id === `panel-${target}`);
+          });
+          playChime(587.33, 0.04, 0.9);
+        });
+      });
+
+      // Vow red heart stamp interaction
+      sealBtn.addEventListener('click', (e) => {
+        const pos = getElementCenter(sealBtn);
+        if (!isStamped) {
+          isStamped = true;
+          waxStamp.classList.add('show');
+          sealBtn.classList.add('stamped');
+          sealBtn.textContent = '已盖章 · 永久有效 ❤️';
+          sealStatus.textContent = '守护星契约已正式生效 ⭐️';
+          spawnHeartFirework(width / 2, Math.max(height * 0.22, 110));
+          spawnStarBurst(pos.x, pos.y, 26);
+          showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '契约生效，永远守护宝 ❤️');
+          playChime(523.25, 0.055, 1.2);
+          setTimeout(() => playChime(659.25, 0.055, 1.2), 120);
+          setTimeout(() => playChime(783.99, 0.06, 1.6), 240);
+        } else {
+          spawnStarBurst(pos.x, pos.y, 18);
+          showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '红心印章永远有效 ❤️');
+          playChime(659.25, 0.05, 1.1);
+        }
+      });
+
+      // Wish lantern launcher
+      function launchWishLantern(rawText) {
+        const text = (rawText || '').trim() || '健康平安喜乐';
+        lanternCount++;
+        spawnLantern(text);
+        lanternStatus.textContent = `已放飞第 ${lanternCount} 盏星愿天灯：「${text}」🏮`;
+        const pos = getElementCenter(launchLanternBtn);
+        spawnStarBurst(pos.x, pos.y, 16);
+        showFloatingWish(width / 2, Math.max(height * 0.25, 120), `愿宝「${text}」成真 ✨`);
+        playChime(523.25, 0.05, 1.3);
+        setTimeout(() => playChime(783.99, 0.05, 1.5), 140);
+      }
+
+      wishChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const w = chip.getAttribute('data-wish');
+          wishInput.value = w;
+          launchWishLantern(w);
+        });
+      });
+
+      launchLanternBtn.addEventListener('click', () => {
+        launchWishLantern(wishInput.value);
+        wishInput.value = '';
+      });
+
+      wishInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          launchWishLantern(wishInput.value);
+          wishInput.value = '';
+        }
+      });
+
+      // Tap anywhere on the night sky outside the card
+      document.body.addEventListener('click', (e) => {
+        if (e.target.closest('.blessing-card')) return;
+        spawnStarBurst(e.clientX, e.clientY, 16);
+        spawnShootingStar(e.clientX + 40, Math.max(e.clientY - 40, 20));
+        playChime(melody[Math.floor(Math.random() * melody.length)].f, 0.04, 1.1);
+      });
+
+      // Main CTA button
+      mainBtn.addEventListener('click', (e) => {
+        const pos = getElementCenter(mainBtn);
+        if (!isOpened) {
+          isOpened = true;
+          card.classList.add('opened');
+          btnText.textContent = '点亮一颗守护星 ❤️';
+          spawnStarBurst(pos.x, pos.y, 30);
+          spawnHeartFirework(width / 2, Math.max(height * 0.2, 105));
+          spawnShootingStar();
+          startMusicBox();
+        } else {
+          const msg = sweetWhispers[starCount % sweetWhispers.length];
+          starCount++;
+          whisperText.textContent = msg;
+          starCounter.textContent = starCount % 5 === 0
+            ? `已为宝点亮 ${starCount} 颗守护星 · 触发满天星河惊喜 ✨`
+            : `已为宝点亮 ${starCount} 颗守护星 ⭐️`;
+          whisperBox.classList.remove('visible');
+          void whisperBox.offsetWidth;
+          whisperBox.classList.add('visible');
+
+          // Switch back to letter tab if she clicked while on another tab so she sees the whisper
+          const letterTabBtn = document.querySelector('.tab-btn[data-tab="letter"]');
+          if (letterTabBtn && !letterTabBtn.classList.contains('active')) {
+            letterTabBtn.click();
+          }
+
+          spawnStarBurst(pos.x, pos.y, 26);
+          if (starCount % 5 === 0) {
+            spawnMeteorShower();
+            spawnHeartFirework(width / 2, Math.max(height * 0.2, 105));
+            showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '满天星河都送给宝 ❤️');
+          } else {
+            spawnShootingStar();
+            showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '守护星一直陪着宝 ⭐️');
+          }
+          playChime(melody[starCount % melody.length].f, 0.055, 1.3);
+        }
+      });
+
+      // Moon & Orbiting Guardian Star click
+      celestialBtn.addEventListener('click', (e) => {
+        const pos = getElementCenter(celestialBtn);
+        spawnStarBurst(pos.x, pos.y, 24);
+        spawnShootingStar();
+        showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '🌙 与 ⭐️ 永远相伴 ❤️');
+        playChime(659.25, 0.055, 1.3);
+        setTimeout(() => playChime(783.99, 0.055, 1.4), 120);
+      });
+    })();
+  </script>
+</body>
+</html>
