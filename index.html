@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>月光与守护星 · 送给宝的 2026 平安夜 🌙⭐️</title>
+  <meta name="description" content="送给宝的一份 2026 平安夜温柔：点开星光信、盖下守护星专属契约、放飞 2027 心愿天灯。" />
+  <meta property="og:title" content="月光与守护星 · 送给宝的 2026 平安夜 🌙⭐️" />
+  <meta property="og:description" content="宝是夜空里最温柔的弯月，我愿永远做宝的守护星。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090c22" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1533'/%3E%3Cpath d='M36 12C23.5 13 14 23.5 14 36c0 12.5 10.5 22 23 22 7.5 0 14-3.5 18-9-3.5 1-7 1.5-10.5 1C32.5 48.5 24 38 25.5 26 26.2 20 29.8 15 36 12z' fill='%23FFE48A'/%3E%3Cpath d='M48 16l2 5 5 .5-4 3.5 1.2 5.2L48 27.5l-4.2 2.7 1.2-5.2-4-3.5 5-.5 2-5z' fill='%23FFD55A'/%3E%3C/svg%3E" />
   <style>
     * {
       box-sizing: border-box;
@@ -704,6 +710,29 @@
       min-height: 17px;
     }
 
+    .wish-history {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .wish-history.visible {
+      display: flex;
+    }
+
+    .wish-history-tag {
+      font-size: 11px;
+      color: rgba(255, 240, 198, 0.85);
+      background: rgba(255, 196, 86, 0.12);
+      border: 1px solid rgba(255, 214, 128, 0.22);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
     /* Primary warm coral-red pill button */
     .action-btn {
       position: relative;
@@ -779,10 +808,10 @@
 
     @media (max-width: 375px) {
       body {
-        padding: 38px 16px 82px;
+        padding: 38px 14px 82px;
       }
       .blessing-card {
-        padding: 24px 15px 22px;
+        padding: 24px 14px 22px;
         border-radius: 24px;
       }
       .main-title {
@@ -790,6 +819,18 @@
       }
       .letter-line {
         font-size: 13.4px;
+      }
+      .tab-bar {
+        gap: 4px;
+        padding: 3px;
+      }
+      .tab-btn {
+        padding: 6px 4px;
+        font-size: 11.5px;
+      }
+      .seal-row {
+        flex-wrap: wrap;
+        justify-content: center;
       }
     }
   </style>
@@ -937,7 +978,7 @@
               </div>
               <div class="vow-row">
                 <span class="vow-label">专属守护星</span>
-                <span class="vow-value">永远陪着宝的我 ⭐️</span>
+                <span class="vow-value">永远陪着宝的 Ray ⭐️</span>
               </div>
               <div class="vow-row">
                 <span class="vow-label">守护有效期</span>
@@ -973,6 +1014,7 @@
                 <button type="button" class="launch-btn" id="launchLanternBtn">放飞 ✨</button>
               </div>
               <p class="lantern-status" id="lanternStatus">每一盏天灯，守护星都会替宝记住 ⭐️</p>
+              <div class="wish-history" id="wishHistory" aria-label="已放飞的心愿"></div>
             </div>
           </div>
         </div>
@@ -1007,6 +1049,41 @@
       const wishInput = document.getElementById('wishInput');
       const launchLanternBtn = document.getElementById('launchLanternBtn');
       const lanternStatus = document.getElementById('lanternStatus');
+      const wishHistory = document.getElementById('wishHistory');
+
+      const STORAGE_KEY = 'christmas_eve_2026_state_v1';
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            stamped: isStamped,
+            stampedAt: stampedAt,
+            starCount: starCount,
+            wishes: savedWishes.slice(-6)
+          }));
+        } catch (err) {
+          // Ignore storage quota or private mode restrictions
+        }
+      }
+
+      function formatTimestamp(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        const hh = String(date.getHours()).padStart(2, '0');
+        const mm = String(date.getMinutes()).padStart(2, '0');
+        return `${y}.${m}.${d} ${hh}:${mm}`;
+      }
 
       let width = window.innerWidth;
       let height = window.innerHeight;
@@ -1014,8 +1091,10 @@
 
       let isOpened = false;
       let isStamped = false;
+      let stampedAt = null;
       let starCount = 0;
       let lanternCount = 0;
+      let savedWishes = [];
       let orbitAngle = -0.6;
 
       const sweetWhispers = [
@@ -1392,18 +1471,44 @@
 
       animate();
 
-      // Gentle Web Audio API Music Box with warm harmony
+      // Gentle Web Audio API Music Box: full 6/8 Silent Night with authentic rhythm
       let audioCtx = null;
       let musicPlaying = false;
+      let pausedByVisibility = false;
       let musicTimer = null;
       let noteStep = 0;
 
+      const BEAT_MS = 320; // 1 unit = eighth note in 6/8 time
       const melody = [
-        { f: 392.00, b: 196.00 }, { f: 440.00, b: null }, { f: 392.00, b: null }, { f: 329.63, b: 130.81 },
-        { f: 392.00, b: 196.00 }, { f: 440.00, b: null }, { f: 392.00, b: null }, { f: 329.63, b: 130.81 },
-        { f: 587.33, b: 146.83 }, { f: 587.33, b: null }, { f: 493.88, b: 196.00 }, { f: 523.25, b: 130.81 },
-        { f: 523.25, b: null },   { f: 392.00, b: 196.00 }, { f: 440.00, b: 174.61 }, { f: 440.00, b: null },
-        { f: 523.25, b: 174.61 }, { f: 493.88, b: null }, { f: 440.00, b: null }, { f: 392.00, b: 130.81 }
+        // Silent night, holy night
+        { f: 392.00, b: 130.81, d: 3 }, { f: 440.00, b: null, d: 1 }, { f: 392.00, b: null, d: 2 },
+        { f: 329.63, b: 130.81, d: 6 },
+        { f: 392.00, b: 130.81, d: 3 }, { f: 440.00, b: null, d: 1 }, { f: 392.00, b: null, d: 2 },
+        { f: 329.63, b: 130.81, d: 6 },
+        // All is calm, all is bright
+        { f: 587.33, b: 196.00, d: 4 }, { f: 587.33, b: null, d: 2 },
+        { f: 493.88, b: 196.00, d: 6 },
+        { f: 523.25, b: 130.81, d: 4 }, { f: 523.25, b: null, d: 2 },
+        { f: 392.00, b: 130.81, d: 6 },
+        // Round yon virgin, mother and child
+        { f: 440.00, b: 174.61, d: 4 }, { f: 440.00, b: null, d: 2 },
+        { f: 523.25, b: 174.61, d: 3 }, { f: 493.88, b: null, d: 1 }, { f: 440.00, b: null, d: 2 },
+        { f: 392.00, b: 130.81, d: 3 }, { f: 440.00, b: null, d: 1 }, { f: 392.00, b: null, d: 2 },
+        { f: 329.63, b: 130.81, d: 6 },
+        // Holy infant so tender and mild
+        { f: 440.00, b: 174.61, d: 4 }, { f: 440.00, b: null, d: 2 },
+        { f: 523.25, b: 174.61, d: 3 }, { f: 493.88, b: null, d: 1 }, { f: 440.00, b: null, d: 2 },
+        { f: 392.00, b: 130.81, d: 3 }, { f: 440.00, b: null, d: 1 }, { f: 392.00, b: null, d: 2 },
+        { f: 329.63, b: 130.81, d: 6 },
+        // Sleep in heavenly peace
+        { f: 587.33, b: 196.00, d: 4 }, { f: 587.33, b: null, d: 2 },
+        { f: 698.46, b: 196.00, d: 3 }, { f: 587.33, b: null, d: 1 }, { f: 493.88, b: null, d: 2 },
+        { f: 523.25, b: 130.81, d: 6 },
+        { f: 659.25, b: 130.81, d: 6 },
+        // Sleep in heavenly peace
+        { f: 523.25, b: 130.81, d: 3 }, { f: 392.00, b: null, d: 1 }, { f: 329.63, b: null, d: 2 },
+        { f: 392.00, b: 196.00, d: 3 }, { f: 349.23, b: null, d: 1 }, { f: 293.66, b: null, d: 2 },
+        { f: 261.63, b: 130.81, d: 9 }
       ];
 
       function playChime(freq, volume = 0.055, duration = 1.5) {
@@ -1445,20 +1550,23 @@
         }
       }
 
-      function playMelodyStep() {
+      function scheduleNextNote() {
+        if (!musicPlaying) return;
         const item = melody[noteStep % melody.length];
-        playChime(item.f, 0.048, 1.55);
-        if (item.b) playChime(item.b, 0.022, 2.0);
+        const durSec = Math.max(0.85, (item.d * BEAT_MS) / 1000 * 1.45);
+        playChime(item.f, 0.048, durSec);
+        if (item.b) playChime(item.b, 0.022, Math.max(1.6, durSec * 1.15));
         noteStep++;
+        musicTimer = setTimeout(scheduleNextNote, item.d * BEAT_MS);
       }
 
       function startMusicBox() {
         if (musicPlaying) return;
         musicPlaying = true;
+        pausedByVisibility = false;
         soundToggle.classList.add('active');
         soundIcon.textContent = '🎵';
-        playMelodyStep();
-        musicTimer = setInterval(playMelodyStep, 760);
+        scheduleNextNote();
       }
 
       function stopMusicBox() {
@@ -1466,10 +1574,26 @@
         soundToggle.classList.remove('active');
         soundIcon.textContent = '🔇';
         if (musicTimer) {
-          clearInterval(musicTimer);
+          clearTimeout(musicTimer);
           musicTimer = null;
         }
       }
+
+      // Pause gently when tab/app goes to background, resume on return
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (musicPlaying) {
+            pausedByVisibility = true;
+            stopMusicBox();
+            if (audioCtx && audioCtx.state === 'running') {
+              audioCtx.suspend().catch(() => {});
+            }
+          }
+        } else if (pausedByVisibility) {
+          pausedByVisibility = false;
+          startMusicBox();
+        }
+      });
 
       soundToggle.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1508,15 +1632,62 @@
         });
       });
 
+      function renderWishHistory() {
+        if (!savedWishes.length) {
+          wishHistory.classList.remove('visible');
+          wishHistory.innerHTML = '';
+          return;
+        }
+        wishHistory.innerHTML = '';
+        savedWishes.slice(-6).forEach((w) => {
+          const tag = document.createElement('span');
+          tag.className = 'wish-history-tag';
+          tag.textContent = `🏮 ${w}`;
+          wishHistory.appendChild(tag);
+        });
+        wishHistory.classList.add('visible');
+      }
+
+      function applyStampedUI() {
+        waxStamp.classList.add('show');
+        sealBtn.classList.add('stamped');
+        sealBtn.textContent = '已盖章 · 永久有效 ❤️';
+        sealStatus.textContent = stampedAt
+          ? `已于 ${stampedAt} 盖章生效 ⭐️`
+          : '守护星契约已正式生效 ⭐️';
+      }
+
+      // Restore persisted state (stamp timestamp, star count, launched wishes)
+      (function restorePersistedState() {
+        const saved = loadSavedState();
+        if (!saved) return;
+        if (saved.stamped) {
+          isStamped = true;
+          stampedAt = saved.stampedAt || null;
+          applyStampedUI();
+        }
+        if (typeof saved.starCount === 'number' && saved.starCount > 0) {
+          starCount = saved.starCount;
+          whisperText.textContent = sweetWhispers[(starCount - 1) % sweetWhispers.length];
+          starCounter.textContent = `已为宝点亮 ${starCount} 颗守护星 ⭐️`;
+          whisperBox.classList.add('visible');
+        }
+        if (Array.isArray(saved.wishes) && saved.wishes.length > 0) {
+          savedWishes = saved.wishes.slice(-6);
+          lanternCount = savedWishes.length;
+          lanternStatus.textContent = `守护星已替宝记住 ${lanternCount} 个星愿 🏮`;
+          renderWishHistory();
+        }
+      })();
+
       // Vow red heart stamp interaction
       sealBtn.addEventListener('click', (e) => {
         const pos = getElementCenter(sealBtn);
         if (!isStamped) {
           isStamped = true;
-          waxStamp.classList.add('show');
-          sealBtn.classList.add('stamped');
-          sealBtn.textContent = '已盖章 · 永久有效 ❤️';
-          sealStatus.textContent = '守护星契约已正式生效 ⭐️';
+          stampedAt = formatTimestamp(new Date());
+          applyStampedUI();
+          saveState();
           spawnHeartFirework(width / 2, Math.max(height * 0.22, 110));
           spawnStarBurst(pos.x, pos.y, 26);
           showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '契约生效，永远守护宝 ❤️');
@@ -1534,6 +1705,10 @@
       function launchWishLantern(rawText) {
         const text = (rawText || '').trim() || '健康平安喜乐';
         lanternCount++;
+        savedWishes.push(text);
+        if (savedWishes.length > 6) savedWishes = savedWishes.slice(-6);
+        saveState();
+        renderWishHistory();
         spawnLantern(text);
         lanternStatus.textContent = `已放飞第 ${lanternCount} 盏星愿天灯：「${text}」🏮`;
         const pos = getElementCenter(launchLanternBtn);
@@ -1586,6 +1761,7 @@
         } else {
           const msg = sweetWhispers[starCount % sweetWhispers.length];
           starCount++;
+          saveState();
           whisperText.textContent = msg;
           starCounter.textContent = starCount % 5 === 0
             ? `已为宝点亮 ${starCount} 颗守护星 · 触发满天星河惊喜 ✨`
@@ -1594,12 +1770,6 @@
           void whisperBox.offsetWidth;
           whisperBox.classList.add('visible');
 
-          // Switch back to letter tab if she clicked while on another tab so she sees the whisper
-          const letterTabBtn = document.querySelector('.tab-btn[data-tab="letter"]');
-          if (letterTabBtn && !letterTabBtn.classList.contains('active')) {
-            letterTabBtn.click();
-          }
-
           spawnStarBurst(pos.x, pos.y, 26);
           if (starCount % 5 === 0) {
             spawnMeteorShower();
@@ -1607,7 +1777,8 @@
             showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '满天星河都送给宝 ❤️');
           } else {
             spawnShootingStar();
-            showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, '守护星一直陪着宝 ⭐️');
+            const isLetterTab = document.querySelector('.tab-btn[data-tab="letter"]').classList.contains('active');
+            showFloatingWish(e.clientX || pos.x, e.clientY || pos.y, isLetterTab ? '守护星一直陪着宝 ⭐️' : msg);
           }
           playChime(melody[starCount % melody.length].f, 0.055, 1.3);
         }
