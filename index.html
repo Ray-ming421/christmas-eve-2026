@@ -733,6 +733,12 @@
       padding: 2px 8px;
     }
 
+    .wish-history-tag.from-ray {
+      color: #fff3c4;
+      background: rgba(233, 74, 79, 0.18);
+      border-color: rgba(255, 150, 160, 0.34);
+    }
+
     /* Primary warm coral-red pill button */
     .action-btn {
       position: relative;
@@ -1173,19 +1179,36 @@
 
       // Sky lanterns floating upward into the night sky
       const lanterns = [];
-      function spawnLantern(text) {
-        const laneX = Math.random() < 0.5
-          ? Math.random() * (width * 0.26) + 28
-          : width - (Math.random() * (width * 0.26) + 28);
+      function spawnLantern(text, laneRatio) {
+        const laneX = typeof laneRatio === 'number'
+          ? Math.min(Math.max(width * laneRatio, 46), width - 46)
+          : (Math.random() < 0.5
+            ? Math.random() * (width * 0.26) + 28
+            : width - (Math.random() * (width * 0.26) + 28));
         lanterns.push({
-          x: width < 480 ? Math.random() * (width - 80) + 40 : laneX,
+          x: typeof laneRatio === 'number' ? laneX : (width < 480 ? Math.random() * (width - 80) + 40 : laneX),
           y: height + 36,
-          vy: -(Math.random() * 0.45 + 0.68),
+          vy: -(Math.random() * 0.35 + 0.68),
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: Math.random() * 0.02 + 0.012,
-          scale: Math.random() * 0.22 + 0.88,
+          scale: Math.random() * 0.18 + 0.9,
           label: text,
           alpha: 0.96
+        });
+      }
+
+      const RAY_PRESET_WISHES = [
+        '健康平安喜乐',
+        '天天开心无忧',
+        '一直甜甜蜜蜜'
+      ];
+
+      function launchRayPresetLanterns() {
+        const lanes = [0.22, 0.78, 0.5];
+        RAY_PRESET_WISHES.forEach((wish, idx) => {
+          setTimeout(() => {
+            spawnLantern(`Ray：${wish}`, lanes[idx]);
+          }, 450 + idx * 950);
         });
       }
 
@@ -1633,12 +1656,13 @@
       });
 
       function renderWishHistory() {
-        if (!savedWishes.length) {
-          wishHistory.classList.remove('visible');
-          wishHistory.innerHTML = '';
-          return;
-        }
         wishHistory.innerHTML = '';
+        RAY_PRESET_WISHES.forEach((w) => {
+          const tag = document.createElement('span');
+          tag.className = 'wish-history-tag from-ray';
+          tag.textContent = `✨ Ray：${w}`;
+          wishHistory.appendChild(tag);
+        });
         savedWishes.slice(-6).forEach((w) => {
           const tag = document.createElement('span');
           tag.className = 'wish-history-tag';
@@ -1659,6 +1683,8 @@
 
       // Restore persisted state (stamp timestamp, star count, launched wishes)
       (function restorePersistedState() {
+        renderWishHistory();
+        lanternStatus.textContent = 'Ray 已提前替宝放飞 3 盏星愿天灯 🏮';
         const saved = loadSavedState();
         if (!saved) return;
         if (saved.stamped) {
@@ -1675,7 +1701,7 @@
         if (Array.isArray(saved.wishes) && saved.wishes.length > 0) {
           savedWishes = saved.wishes.slice(-6);
           lanternCount = savedWishes.length;
-          lanternStatus.textContent = `守护星已替宝记住 ${lanternCount} 个星愿 🏮`;
+          lanternStatus.textContent = `Ray 已放飞 3 盏 · 宝又放飞了 ${lanternCount} 盏星愿 🏮`;
           renderWishHistory();
         }
       })();
@@ -1757,6 +1783,7 @@
           spawnStarBurst(pos.x, pos.y, 30);
           spawnHeartFirework(width / 2, Math.max(height * 0.2, 105));
           spawnShootingStar();
+          launchRayPresetLanterns();
           startMusicBox();
         } else {
           const msg = sweetWhispers[starCount % sweetWhispers.length];
