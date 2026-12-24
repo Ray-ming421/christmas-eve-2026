@@ -984,7 +984,7 @@
               </div>
               <div class="vow-row">
                 <span class="vow-label">专属守护星</span>
-                <span class="vow-value">永远陪着宝的 Ray ⭐️</span>
+                <span class="vow-value">永远陪着你的宝 ⭐️</span>
               </div>
               <div class="vow-row">
                 <span class="vow-label">守护有效期</span>
@@ -1207,7 +1207,7 @@
         const lanes = [0.22, 0.78, 0.5];
         RAY_PRESET_WISHES.forEach((wish, idx) => {
           setTimeout(() => {
-            spawnLantern(`Ray：${wish}`, lanes[idx]);
+            spawnLantern(`宝：${wish}`, lanes[idx]);
           }, 450 + idx * 950);
         });
       }
@@ -1660,7 +1660,7 @@
         RAY_PRESET_WISHES.forEach((w) => {
           const tag = document.createElement('span');
           tag.className = 'wish-history-tag from-ray';
-          tag.textContent = `✨ Ray：${w}`;
+          tag.textContent = `✨ 宝：${w}`;
           wishHistory.appendChild(tag);
         });
         savedWishes.slice(-6).forEach((w) => {
@@ -1684,7 +1684,7 @@
       // Restore persisted state (stamp timestamp, star count, launched wishes)
       (function restorePersistedState() {
         renderWishHistory();
-        lanternStatus.textContent = 'Ray 已提前替宝放飞 3 盏星愿天灯 🏮';
+        lanternStatus.textContent = '宝已提前为你放飞 3 盏星愿天灯 🏮';
         const saved = loadSavedState();
         if (!saved) return;
         if (saved.stamped) {
@@ -1701,7 +1701,7 @@
         if (Array.isArray(saved.wishes) && saved.wishes.length > 0) {
           savedWishes = saved.wishes.slice(-6);
           lanternCount = savedWishes.length;
-          lanternStatus.textContent = `Ray 已放飞 3 盏 · 宝又放飞了 ${lanternCount} 盏星愿 🏮`;
+          lanternStatus.textContent = `已提前放飞 3 盏 · 又放飞了 ${lanternCount} 盏星愿 🏮`;
           renderWishHistory();
         }
       })();
